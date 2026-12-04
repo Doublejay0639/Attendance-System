@@ -2,9 +2,8 @@ import User from '../models/User.js';
 import Session from '../models/Session.js';
 import { AppError } from '../utils/appError.js';
 
-/**
- * Creates a new session.
- */
+// Creates a new session.
+
 export const createSession = async (
   lecturerId,
   { courseName, courseCode, location, duration, attendanceWindowMinutes, requireFaceVerification }

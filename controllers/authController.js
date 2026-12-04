@@ -8,12 +8,7 @@ const toPublicUser = (user) => ({
   role: user.role,
 });
 
-/**
- * Factory that builds a register handler fixed to one role.
- * The role is baked in at ROUTE DEFINITION time
- * never read from the request body — that's what makes /register/student
- * and /register/lecturer safe from role self-assignment.
- */
+
 const createRegisterHandler = (role) =>
   asyncHandler(async (req, res) => {
     const { user } = await authService.registerUser(role, req.body);

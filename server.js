@@ -9,6 +9,7 @@ import healthRoutes from './routes/healthRoutes.js';
 import authRoutes from './routes/authRoutes.js';
 import sessionRoutes from './routes/sessionRoutes.js';
 import attendanceRoutes from './routes/attendanceRoutes.js';
+import enrollmentRoutes from './routes/faceRoutes.js';
 
 
 // dotenv.config();
@@ -25,6 +26,7 @@ app.use('/api/health', healthRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/sessions', sessionRoutes);
 app.use('/api/attendance', attendanceRoutes);
+app.use('/api/facial', enrollmentRoutes);
 
 
 // --- 404 handler ---
@@ -33,15 +35,14 @@ app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });
 });
 
-// --- Central error handler ---
-// Any route that calls next(err) — or throws inside an async handler
-// wrapped in our asyncHandler util (we'll add that in Phase 1) — ends up here.
+// Central error handler
+// Any route that calls next(err) or throws inside an async handler
+// ends up here.
 app.use((err, req, res, next) => {
   console.error(err.stack);
 
-  // MongoDB duplicate key error (e.g. email, matricNo, staffNo already taken).
-  // This is NOT an AppError we threw ourselves — it comes straight from
-  // the driver, so we translate it into a clean 409 response here.
+  // MongoDB duplicate key error (e.g. email or matricNo already taken).
+  // it comes straight from the driver, and is translated into a clean 409 response here.
   if (err.code === 11000) {
     const field = Object.keys(err.keyPattern || {})[0] || 'field';
     return res.status(409).json({ error: `${field} already in use` });

@@ -1,9 +1,7 @@
 import jwt from 'jsonwebtoken';
 import { AppError } from '../utils/appError.js';
 
-/**
- * `protect` — verifies the JWT on incoming requests.
- */
+
 export const protect = (req, res, next) => {
   const authHeader = req.headers.authorization;
 

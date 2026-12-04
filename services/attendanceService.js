@@ -10,8 +10,7 @@ export const scanQr = async (studentId, { sessionId, token }) => {
     throw new AppError('Invalid session ID', 400);
   }
 
-  // qrTokenHash has `select: false` in Session.js,
-  // so we must explicitly request it here.
+ 
   const session = await Session.findById(sessionId).select('+qrTokenHash');
 
   if (!session) {

@@ -30,9 +30,6 @@ export const generateToken = (user) => {
 /**
  * Generates a fresh OTP and (upsert) writes it to this user's
  * EmailVerification record, resetting `attempts` back to 0.
- * upsert:true matters here — without it, calling this a second time
- * (e.g. via resend) would collide with the unique index on userId
- * and throw a duplicate key error instead of just replacing the code.
  */
 const issueAndSendOtp = async (user) => {
   const otp = generateOtp();
@@ -46,12 +43,7 @@ const issueAndSendOtp = async (user) => {
   await sendOtpEmail(user.email, otp);
 };
 
-/**
- * Registers a new user for a given role. `role` is passed in
- * explicitly by the controller based on which endpoint was hit
- * (/register/student vs /register/lecturer) — it is NEVER taken
- * from the request body, so a client can't self-assign a role.
- */
+
 export const registerUser = async (
   role,
   { name, email, password, department, matricNo, staffNo }
@@ -78,17 +70,7 @@ export const registerUser = async (
   return { user };
 };
 
-/**
- * Confirms a submitted OTP. On success: marks the account verified,
- * deletes the EmailVerification record entirely (nothing left to
- * reuse or brute-force), and issues a JWT — the user ends up logged
- * in immediately as the final step of registration.
- *
- * On a WRONG code: increments `attempts` and re-saves. After
- * MAX_OTP_ATTEMPTS wrong guesses, the record is deleted outright —
- * the user must request a brand new OTP via /resend-otp rather than
- * being allowed to keep guessing against the same code forever.
- */
+
 export const verifyEmail = async (email, otp) => {
   const user = await User.findOne({ email });
   if (!user) {
@@ -128,26 +110,14 @@ export const verifyEmail = async (email, otp) => {
   return { user, token };
 };
 
-/**
- * Issues a new OTP for an unverified account. Always no-ops silently
- * if the email doesn't exist or is already verified — same
- * email-enumeration protection as login. The controller always sends
- * back the same generic message regardless of what happened here.
- */
+
 export const resendOtp = async (email) => {
   const user = await User.findOne({ email });
   if (!user || user.emailVerified) return;
   await issueAndSendOtp(user);
 };
 
-/**
- * Logs a user in. Checks the PASSWORD first, before checking whether
- * the email is verified. If verification status were checked first,
- * anyone who merely guesses a real registered email — without
- * knowing the password — could learn "this account exists but isn't
- * verified." Proving the password first means only the account's
- * actual owner ever sees that message.
- */
+
 export const loginUser = async (email, password) => {
   const user = await User.findOne({ email }).select('+passwordHash');
   if (!user) {

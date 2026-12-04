@@ -1,8 +1,5 @@
 import mongoose from 'mongoose';
 
-/**
- * Session — one class period a lecturer opens for attendance.
- */
 const sessionSchema = new mongoose.Schema(
   {
     lecturerId: {
@@ -10,8 +7,6 @@ const sessionSchema = new mongoose.Schema(
       ref: 'User', // refs the BASE model, since Lecturer shares the users collection
       required: true,
     },
-    // Snapshot of the lecturer's name AT THE TIME the session was
-    // created
     lecturerName: {
       type: String,
       required: true,
@@ -52,8 +47,6 @@ const sessionSchema = new mongoose.Schema(
       type: Date,
       required: true,
     },
-    // Hash of only the QR currently displayed.
-    // `select: false` prevents it appearing in normal queries.
     qrTokenHash: {
       type: String,
       select: false,

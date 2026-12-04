@@ -8,9 +8,9 @@ const QR_TOKEN_TTL_SECONDS = Number(
   process.env.QR_TOKEN_TTL_SECONDS || 60
 );
 
-/**
- * Generates a new temporary QR code for an active session.
- */
+
+// Generates a new temporary QR code for an active session.
+
 export const generateSessionQr = async (lecturerId, sessionId) => {
   if (!mongoose.isValidObjectId(sessionId)) {
     throw new AppError('Invalid session ID', 400);
@@ -52,7 +52,7 @@ export const generateSessionQr = async (lecturerId, sessionId) => {
       ? requestedQrExpiry
       : session.attendanceClosesAt;
 
-  // Save only the hash — never the real token.
+  // Save only the hash not the real token.
   session.qrTokenHash = hashQrToken(token);
   session.qrExpiresAt = expiresAt;
   await session.save();
