@@ -30,3 +30,24 @@ export const uploadFacialImage = async(matricNumber, file) => {
   return response.data
 
 }
+
+
+export const verifyFace = async (matricNumber, file) => {
+  const form = new FormData();
+  form.append("matricNumber", matricNumber)
+  form.append("image", file.buffer, {
+    filename: file.originalname,
+    contentType: file.mimetype
+  } );
+
+  const response = await axios.post(
+    `${FACE_SERVICE_URL}/enrollment/verify`,
+    form,
+    {
+      headers: form.getHeaders(),
+      timeout: 15000,
+    }
+  );
+
+  return response.data
+}

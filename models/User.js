@@ -24,7 +24,7 @@ const userSchema = new mongoose.Schema(
     email: {
       type: String,
       required: true,
-      unique: true, // enforced at the DB level, across ALL roles
+      unique: true, 
       lowercase: true,
       trim: true,
     },
