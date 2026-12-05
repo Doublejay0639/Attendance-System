@@ -5,10 +5,6 @@ import FormData from "form-data";
 const FACE_SERVICE_URL = process.env.FACE_SERVICE_URL || "http://127.0.0.1:8000";
 
 
-// export const uploadImage = () => {
-
-// }
-
 export const uploadFacialImage = async(matricNumber, file) => {
 
   const form = new FormData();

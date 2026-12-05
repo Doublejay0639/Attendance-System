@@ -13,7 +13,7 @@ const attendanceSchema = new mongoose.Schema({
     },
     status: {
         type: String,
-        enum: ['pending_face_verification', 'present',  'face_verification_failed'],
+        enum: ['pending_face_verification', 'present'],
         default: 'pending_face_verification'
     },
     scannedAt: {
@@ -27,6 +27,9 @@ const attendanceSchema = new mongoose.Schema({
     verifiedAt: {
         type: Date
     },
+    verificationMethod: {
+        type: String
+    }
 }, { timestamps: true });
 
 attendanceSchema.index(
