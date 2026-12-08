@@ -71,7 +71,6 @@ export const generateSessionQr = async (lecturerId, sessionId) => {
   });
 
   return {
-    token,
     qrImageDataUrl,
     expiresAt,
     refreshAfterSeconds: QR_TOKEN_TTL_SECONDS,
