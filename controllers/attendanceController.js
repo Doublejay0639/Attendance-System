@@ -20,22 +20,49 @@ export const scanQr = asyncHandler(async (req, res) => {
 });
 
 
+
 export const verifyAttendanceFace = asyncHandler(async (req, res) => {
+  console.log("3. File exists:", Boolean(req.file));
   if (!req.file) {
     throw new AppError("Face image is required", 400);
   }
 
-  const result = await attendanceService.completeFaceVerification(
-    req.user.id,
-    req.body.attendanceId,
-    req.file
-  );
+  const { attendanceId } = req.params
+
+  let result;
+
+  try {
+    result = await attendanceService.completeFaceVerification(
+      req.user.id,
+      attendanceId,
+      req.file
+    );
+  } catch (error) {
+    if (!axios.isAxiosError(error)) {
+      throw error;
+    }
+
+    if (!error.response) {
+      throw new AppError("Biometric service is unavailable", 502);
+    }
+
+    const { status, data } = error.response;
+    const message = data?.detail || "Biometric verification failed";
+
+    if ([400, 404, 422].includes(status)) {
+      throw new AppError(message, status);
+    }
+
+    throw new AppError("Biometric service failed", 502);
+  }
 
   if (!result.verified) {
     return res.status(403).json(result);
   }
 
-  return res.status(200).json(result);
+  return res.status(200).json({
+    "message": "Facial image successfully verified. You are marked as present"
+  });
 });
 
 

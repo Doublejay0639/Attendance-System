@@ -3,6 +3,7 @@ import { protect, authorize } from '../middleware/authMiddleware.js';
 import { validate } from '../middleware/validateMiddleware.js';
 import { scanQrSchema } from "../schemas/attendanceSchema.js";
 import { scanQr, verifyAttendanceFace } from "../controllers/attendanceController.js";
+import { upload } from "../middleware/uploadMiddleware.js";
 
 const router = Router();
 
@@ -13,9 +14,10 @@ router.post('/scan',
     scanQr
 );
 
-router.post('/verify',
+router.post('/:attendanceId/verify',
     protect,
     authorize('student'),
+    upload.single("image"),
     verifyAttendanceFace
 )
 
