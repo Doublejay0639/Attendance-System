@@ -66,6 +66,15 @@ export const verifyAttendanceFace = asyncHandler(async (req, res) => {
 });
 
 
+export const viewRecords = asyncHandler(async (req, res) => {
+  const lecturerId = req.user.id
+  const { sessionId } = req.params
+  const result = await attendanceService.viewAttendanceRecords(lecturerId, sessionId);
+
+
+  res.status(200).json(result);
+})
+
 // export const verifyImage = async(req, res, next) => {
 //     try {
 //         const userId = req.user.id

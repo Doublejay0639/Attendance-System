@@ -183,6 +183,63 @@ export const completeFaceVerification = async (studentId, attendanceId, file) =>
 
 }
 
+//from token and from req params
+export const viewAttendanceRecords = async (lecturerId, sessionId) => {
+  if (!mongoose.isValidObjectId(sessionId)) {
+    throw new AppError('Invalid session ID', 400);
+  }
+
+  if (!mongoose.isValidObjectId(lecturerId)) {
+    throw new AppError('Invalid lecturer ID', 400);
+  }
+
+  const session = await Session.findOne({
+    _id: sessionId,
+    lecturerId,
+  })
+
+  if (!session) {
+    throw new AppError("Session doesn't exist", 404)
+  }
+
+  console.log(typeof sessionId)
+  
+  const records = await Attendance.aggregate([
+    {
+      $match: {
+        sessionId: new mongoose.Types.ObjectId(sessionId),
+      }
+    },
+    {
+      $lookup: {
+        from: "users", 
+        localField: "studentId",
+        foreignField: "_id", 
+        as: "student",
+      },
+    },
+    {
+      $unwind: "$student",
+    },
+    {
+      $project: {
+        status: 1,
+        verifiedAt: 1,
+        verificationMethod: 1,
+        createdAt: 1,
+        "student.name": 1,
+        "student.matricNo": 1,
+      },
+    },
+  ]);
+
+  // const records = await Attendance.find({
+  //   sessionId
+  // })
+
+  console.log(records)
+  return records
+}
 
 // export const completeFaceVerification = async (studentId, attendanceId, file) => {
 //   const attendance = await Attendance.findOne({

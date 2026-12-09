@@ -89,4 +89,4 @@ export const generateSessionQr = async (lecturerId, sessionId) => {
       attendanceClosesAt: session.attendanceClosesAt,
     },
   };
-};
+}; 
