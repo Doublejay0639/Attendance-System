@@ -7,22 +7,21 @@ const sessionSchema = new mongoose.Schema(
       ref: 'User', // refs the BASE model, since Lecturer shares the users collection
       required: true,
     },
+    courseId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Course',
+      required: true,
+    },
     lecturerName: {
       type: String,
       required: true,
       trim: true,
     },
-    courseName: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-    courseCode: {
-      type: String,
-      required: true,
-      trim: true,
-      uppercase: true,
-    },
+    // courseName: {
+    //   type: String,
+    //   required: true,
+    //   trim: true,
+    // },
     location: {
       type: String,
       required: true,

@@ -7,7 +7,13 @@ const studentSchema = new mongoose.Schema({
     required: true,
     unique: true,
     trim: true,
-  },//should add level: { type: String,enum: ['300 Level', '400 Level'], }
+  },//should add 
+
+  level: { 
+    type: Number,
+    enum: ['300', '400']
+  },
+
   faceEnrolled: {
     type: Boolean,
     default: false,
