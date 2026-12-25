@@ -5,7 +5,7 @@ const courseSchema = new mongoose.Schema(
     level: { 
       type: Number,
       required: true,
-      enum: ['300', '400']
+      enum: [300, 400]
     },
     lecturers: {
       type: [{
@@ -23,18 +23,19 @@ const courseSchema = new mongoose.Schema(
     courseTitle: {
       type: String,
       required: true,
-      // trim: true,
+      unique: true
     },
     courseCode: {
       type: String,
       required: true,
       trim: true,
       uppercase: true,
+      unique: true
     },
-    session: {
-      type: String,
-      required: true,
-    },
+    // session: {
+    //   type: String,
+    //   required: true,
+    // },
     semester: {
       type: String,
       required: true,

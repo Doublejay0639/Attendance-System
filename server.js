@@ -10,6 +10,8 @@ import authRoutes from './routes/authRoutes.js';
 import sessionRoutes from './routes/sessionRoutes.js';
 import attendanceRoutes from './routes/attendanceRoutes.js';
 import enrollmentRoutes from './routes/faceRoutes.js';
+import courseRoutes from './routes/courseRoutes.js';
+import enrollRoutes from './routes/enrollmentRoutes.js';
 
 
 // dotenv.config();
@@ -27,6 +29,8 @@ app.use('/api/auth', authRoutes);
 app.use('/api/sessions', sessionRoutes);
 app.use('/api/attendance', attendanceRoutes);
 app.use('/api/facial', enrollmentRoutes);
+app.use('/api/courses', courseRoutes);
+app.use('/api/enrollment', enrollRoutes);
 
 
 // --- 404 handler ---
