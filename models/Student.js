@@ -11,7 +11,8 @@ const studentSchema = new mongoose.Schema({
 
   level: { 
     type: Number,
-    enum: ['300', '400']
+    required: true,
+    enum: [300, 400]
   },
 
   faceEnrolled: {

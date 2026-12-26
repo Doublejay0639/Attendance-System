@@ -10,21 +10,28 @@ export const enrollInACourse = async (studentId, courseId) => {
         throw new AppError('Invalid Course ID', 400)
     }
 
-    const student = await Student.findById(studentId).select(level)
+    const student = await Student.findById(studentId).select('level')
+    // console.log(student)
 
-    const courseExists = await Course.findById(courseId).select(level)
+    const courseExists = await Course.findById(courseId).select('level')
+    // console.log(courseExists)
+
 
     if (!courseExists) {
         throw new AppError('Course not found', 404)
+    }
+
+    if (!student) {
+        throw new AppError("Student not found", 404);
     }
 
     if (student.level !== courseExists.level) {
         throw new AppError("Course isn't available for your level!", 403)
     }
 
-    const enrolled = await Enrollment.find({
-        studentId: studentId,
-        courseId: courseId,
+    const enrolled = await Enrollment.findOne({
+        studentId,
+        courseId,
     })
 
     if (enrolled) {
@@ -56,9 +63,12 @@ export const fetchCourseEnrollments = async (courseId) => {
         courseId: courseId
     }
 
-    const studentsRecords = await Enrollment.find(filter)
+   
 
-    const totalCourseEnrollments = await Course.countDocuments(filter);
+
+    const totalCourseEnrollments = await Enrollment.countDocuments(filter);
+
+    console.log(totalCourseEnrollments)
 
     const courseEnrollmentRecords = await Enrollment.aggregate([
         {
@@ -70,7 +80,7 @@ export const fetchCourseEnrollments = async (courseId) => {
             $lookup: {
                 from: "users",
                 localField: "studentId",
-                foreignField: "studentId",
+                foreignField: "_id",
                 as: "student",
             }
         },
@@ -84,15 +94,21 @@ export const fetchCourseEnrollments = async (courseId) => {
             },
         },
     ]);
-    return [studentsRecords, totalCourseEnrollments]
+
+    return {
+        total: totalCourseEnrollments,
+        records: courseEnrollmentRecords,
+    } 
 }
 
 
 //get all the COURSES a STUDENT has enrolled in/for
 export const fetchEnrollmentRecordsForStudent = async (studentId) => {
 
-    if (!mongoose.isValidObjectId(courseId)) {
-        throw new AppError('Invalid Course ID', 400)
+    const student = await Student.findById(studentId).select('-passwordHash')
+
+    if (!student) {
+        throw new AppError("Student not found", 404);
     }
 
     const filter = {
@@ -112,8 +128,8 @@ export const fetchEnrollmentRecordsForStudent = async (studentId) => {
         {
             $lookup: {
                 from: "courses",
-                localField: "_id",
-                foreignField: "courseId",
+                localField: "courseId", //courseId
+                foreignField: "_id", //_id
                 as: "course",
             }
         },

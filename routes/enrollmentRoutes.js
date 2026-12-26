@@ -12,9 +12,9 @@ const router = Router();
 router.post('/course/enroll', protect, authorize('student'), validate(enrollCourseSchema), enroll4Course);
 
 
-router.get('/course/:courseId', protect, authorize('admin', 'lecturer'), getEnrollments4Course);
+router.get('/course/:courseId', protect, authorize('lecturer'), getEnrollments4Course);
 
 
-router.get('/student/course', protect, authorize('student', 'admin'), getStudentEnrollments)
+router.get('/student/course', protect, authorize('student'), getStudentEnrollments)
 
 export default router

@@ -6,6 +6,7 @@ const toPublicUser = (user) => ({
   name: user.name,
   email: user.email,
   role: user.role,
+  level: user.level,
 });
 
 

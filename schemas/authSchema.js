@@ -27,6 +27,12 @@ export const studentRegisterSchema = z.object({
   ...baseFields,
   email: institutionalEmail(STUDENT_EMAIL_DOMAIN, 'Students'),
   matricNo: z.string().trim().min(1, 'matricNo is required for student accounts'),
+  level: z.union([
+    z.literal(300), 
+    z.literal(400)
+  ], { 
+    message: "Only 300 and 400 level are supported for now"
+  }),
 });
 
 export const lecturerRegisterSchema = z.object({

@@ -46,7 +46,7 @@ const issueAndSendOtp = async (user) => {
 
 export const registerUser = async (
   role,
-  { name, email, password, department, matricNo, staffNo }
+  { name, email, password, department, matricNo, staffNo, level }
 ) => {
   const existing = await User.findOne({ email });
   if (existing) {
@@ -62,7 +62,7 @@ export const registerUser = async (
 
   const user =
     role === 'student'
-      ? await Student.create({ name, email, passwordHash, department, matricNo })
+      ? await Student.create({ name, email, passwordHash, department, matricNo, level })
       : await Lecturer.create({ name, email, passwordHash, department, staffNo });
 
   await issueAndSendOtp(user);

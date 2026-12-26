@@ -13,8 +13,12 @@ const enrollmentSchema = new mongoose.Schema(
       required: true,
     },
   },
-  { timestamps: true }
-);
+  { timestamps: true });
+
+enrollmentSchema.index(
+  { studentId: 1, courseId: 1 },
+  { unique: true }
+  );
 
 const Enrollment = mongoose.model('Enrollment', enrollmentSchema);
 
