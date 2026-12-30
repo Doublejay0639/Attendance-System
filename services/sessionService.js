@@ -1,17 +1,33 @@
+import mongoose from 'mongoose';
 import User from '../models/User.js';
 import Session from '../models/Session.js';
+import Course from '../models/Course.js';
 import { AppError } from '../utils/appError.js';
 
 // Creates a new session.
-
+//ensure he's assigned to take the course. send courseId instead
 export const createSession = async (
   lecturerId,
-  { courseName, courseCode, location, duration, attendanceWindowMinutes, requireFaceVerification }
+  { courseId, location, duration, attendanceWindowMinutes }
 ) => {
+
+  if (!mongoose.isValidObjectId(courseId)) {
+    throw new AppError("Invalid course ID", 400);
+  }
+
   const lecturer = await User.findById(lecturerId).select('name');
   if (!lecturer) {
     //token was valid, but the account no longer exists
     throw new AppError('Lecturer account not found', 404);
+  }
+
+  const course = await Course.findOne({
+    _id: courseId,
+    lecturers: lecturerId,
+  }).select('courseTitle');
+
+  if (!course) {
+    throw new AppError('Course not assigned to this lecturer', 404)
   }
 
   const dateTime = new Date();
@@ -22,17 +38,16 @@ export const createSession = async (
 
   const session = await Session.create({
     lecturerId,
+    courseId,
     lecturerName: lecturer.name,
-    courseName,
-    courseCode,
     location,
     dateTime,
     duration,
     attendanceWindowMinutes,
     attendanceClosesAt,
     status: 'active',
-    requireFaceVerification: requireFaceVerification ?? true,
+    requireFaceVerification: true,
   });
 
-  return session;
+  return [session, course.courseTitle];
 };

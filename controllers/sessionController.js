@@ -5,8 +5,7 @@ import * as qrService from '../services/qrService.js';
 const toPublicSession = (session) => ({
   id: session._id,
   lecturerName: session.lecturerName,
-  courseName: session.courseName,
-  courseCode: session.courseCode,
+  courseId: session.courseId,
   location: session.location,
   dateTime: session.dateTime,
   duration: session.duration,
@@ -18,10 +17,11 @@ const toPublicSession = (session) => ({
 
 // POST /api/sessions
 export const createSession = asyncHandler(async (req, res) => {
-  const session = await sessionService.createSession(req.user.id, req.body);
+  const [session, course_title] = await sessionService.createSession(req.user.id, req.body);
 
   res.status(201).json({
     session: toPublicSession(session),
+    course_title
   });
 });
 

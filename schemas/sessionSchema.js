@@ -2,9 +2,7 @@ import { z } from 'zod';
 
 export const createSessionSchema = z
   .object({
-    courseName: z.string().trim().min(1, 'courseName is required'),
-
-    courseCode: z.string().trim().min(1, 'courseCode is required'),
+    courseId: z.string().trim().regex(/^[a-fA-F0-9]{24}$/, 'courseId must be a valid MongoDB ID'),
 
     location: z.string().trim().min(1, 'location is required'),
 

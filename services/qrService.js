@@ -19,7 +19,7 @@ export const generateSessionQr = async (lecturerId, sessionId) => {
   const session = await Session.findOne({
     _id: sessionId,
     lecturerId,
-  }).select('+qrTokenHash');
+  }).select('+qrTokenHash').populate("courseId", "courseName courseCode");
 
   if (!session) {
     throw new AppError('Session not found', 404);
@@ -79,8 +79,8 @@ export const generateSessionQr = async (lecturerId, sessionId) => {
     // they're not encoded into the QR itself.
     session: {
       id: session._id,
-      courseName: session.courseName,
-      courseCode: session.courseCode,
+      courseName: session.courseId.courseName,
+      courseCode: session.courseId.courseCode,
       lecturerName: session.lecturerName,
       location: session.location,
       dateTime: session.dateTime, 

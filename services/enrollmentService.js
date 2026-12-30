@@ -117,7 +117,7 @@ export const fetchEnrollmentRecordsForStudent = async (studentId) => {
 
     // const enrolledCourses = await Enrollment.find(filter)
 
-    const totalEnrolledCourses = await Course.countDocuments(filter);
+    const totalEnrolledCourses = await Enrollment.countDocuments(filter);
 
     const enrolledCourses = await Enrollment.aggregate([
         {

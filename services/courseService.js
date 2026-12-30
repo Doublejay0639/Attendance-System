@@ -41,6 +41,7 @@ export const addCourse = async ({level, lecturers, courseTitle, courseCode, seme
     });
 
     return {
+        id: course._id,
         course_code: course.courseCode, 
         course_title: course.courseTitle, 
         Lecturers: lecturerDocuments,
