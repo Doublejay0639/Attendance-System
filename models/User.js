@@ -50,12 +50,6 @@ const userSchema = new mongoose.Schema(
   userOptions
 );
 
-// NOTE: We deliberately do NOT hash passwords here with a pre-save hook.
-// Hashing is business logic (bcrypt + salt rounds config) and belongs in
-// services/auth.service.js, per the routes -> controllers -> services
-// separation we're following. The model's only job is to describe shape
-// and constraints, not to perform operations.
-
 const User = mongoose.model('User', userSchema);
 
 export default User;

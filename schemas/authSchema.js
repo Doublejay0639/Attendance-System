@@ -1,20 +1,28 @@
 import { z } from 'zod';
 
-const STUDENT_EMAIL_DOMAIN = process.env.STUDENT_EMAIL_DOMAIN;
-const LECTURER_EMAIL_DOMAIN = process.env.LECTURER_EMAIL_DOMAIN;
+// const STUDENT_EMAIL_DOMAIN = process.env.STUDENT_EMAIL_DOMAIN;
+// const LECTURER_EMAIL_DOMAIN = process.env.LECTURER_EMAIL_DOMAIN;
 
 
-const institutionalEmail = (domain, roleLabel) =>
-  z
-    .string()
-    .trim()
-    .toLowerCase()
-    .email('must be a valid email')
-    .refine((email) => email.endsWith(`@${domain.toLowerCase()}`), {
-      message: domain
-        ? `${roleLabel} must use an institutional email ending in @${domain}`
-        : 'invalid email domain',
-    });
+// const institutionalEmail = (domain, roleLabel) =>
+//   z
+//     .string()
+//     .trim()
+//     .toLowerCase()
+//     .email('must be a valid email')
+//     .refine((email) => email.endsWith(`@${domain.toLowerCase()}`), {
+//       message: domain
+//         ? `${roleLabel} must use an institutional email ending in @${domain}`
+//         : 'invalid email domain',
+//     });
+
+
+const emailField = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .email("must be a valid email");
+
 
 const baseFields = {
   name: z.string().trim().min(1, 'name is required'),
@@ -25,7 +33,7 @@ const baseFields = {
 
 export const studentRegisterSchema = z.object({
   ...baseFields,
-  email: institutionalEmail(STUDENT_EMAIL_DOMAIN, 'Students'),
+  email: emailField,
   matricNo: z.string().trim().min(1, 'matricNo is required for student accounts'),
   level: z.union([
     z.literal(300), 
@@ -37,7 +45,7 @@ export const studentRegisterSchema = z.object({
 
 export const lecturerRegisterSchema = z.object({
   ...baseFields,
-  email: institutionalEmail(LECTURER_EMAIL_DOMAIN, 'Lecturers'),
+  email: emailField,
   staffNo: z.string().trim().min(1, 'staffNo is required for lecturer accounts'),
 });
 

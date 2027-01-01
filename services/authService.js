@@ -37,7 +37,7 @@ const issueAndSendOtp = async (user) => {
   await EmailVerification.findOneAndUpdate(
     { userId: user._id },
     { otpHash: hashOtp(otp), expiresAt: getOtpExpiry(), attempts: 0 },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: 'after' }
   );
 
   await sendOtpEmail(user.email, otp);
