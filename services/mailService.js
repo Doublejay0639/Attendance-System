@@ -20,7 +20,8 @@ export const sendOtpEmail = async (to, otp) => {
 
     return data
   } catch (error) {
-    console.error('OTP email sending failed:', error.message);
+    // console.error('OTP email sending failed:', error.message);
+    console.error(error)
     throw new AppError('Sending OTP mail failed ', 500);
   }
 }

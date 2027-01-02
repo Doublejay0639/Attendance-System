@@ -7,6 +7,8 @@ const toPublicUser = (user) => ({
   email: user.email,
   role: user.role,
   level: user.level,
+  faceEnrolled: user.role === 'student' ? Boolean(user.faceEnrolled) : undefined,
+  matricNo: user.role === 'student' ? user.matricNo : undefined,
 });
 
 
