@@ -2,7 +2,8 @@ import './config/env.js';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
-// import dotenv from 'dotenv';
+import swaggerUi from 'swagger-ui-express';
+import { swaggerDocument } from './swagger.js';
 import { connectDB } from './config/db.js';
 import healthRoutes from './routes/healthRoutes.js';
 import authRoutes from './routes/authRoutes.js';
@@ -21,6 +22,13 @@ const app = express();
 app.use(helmet());               // sets safe HTTP headers
 app.use(cors());                 // allows the frontend (different origin) to call this API
 app.use(express.json());         // parses incoming JSON request bodies into req.body
+app.use(
+  '/api-docs',
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerDocument, {
+    swaggerOptions: { persistAuthorization: true },
+  })
+);
 
 
 app.use('/api/health', healthRoutes);
